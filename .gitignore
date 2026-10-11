@@ -1,2 +1,9 @@
-echo ".idea/" >> .gitignore
-echo "venv/" >> .gitignore
+__pycache__/
+.venv/
+.idea/
+config.local.json
+*.sqlite3.bak
+*.sqlite3
+*.sqlite3-*
+venv/
+.DS_Store

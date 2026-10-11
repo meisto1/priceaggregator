@@ -1,0 +1,7 @@
+{
+  "database": "catalog.sqlite3",
+  "host": "127.0.0.1",
+  "port": 8000,
+  "import_interval_seconds": 3600,
+  "as_of": null
+}
