@@ -1,0 +1,14 @@
+{
+  "source_id": "shop-a",
+  "batch_id": "a-001",
+  "observed_at": "2026-10-01T10:00:00Z",
+  "offers": [
+    {
+      "offer_id": "a-100",
+      "ean": "4006381333931",
+      "title": "TestBrand X100",
+      "price": "1 000,00 ₽",
+      "available": true
+    }
+  ]
+}
