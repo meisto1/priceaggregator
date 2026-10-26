@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ruCATALOG — каталог товаров и сравнение цен</title>
+  <link rel="stylesheet" href="/assets/style.css">
+  <script src="/assets/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#search">К поиску</a>
+  <header class="topbar">
+    <div class="shell navigation">
+      <a class="brand" href="/" aria-label="ruCATALOG, каталог"><span class="brand-icon" aria-hidden="true"></span>ru<span>CATALOG</span></a>
+      <nav aria-label="Разделы">
+        <a href="/" aria-current="page">Каталог</a>
+      </nav>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <h1 id="page-title">Каталог товаров</h1>
+        <p>В сравнении учитываются предложения за последние 36 часов.</p>
+      </div>
+    </section>
+    <nav class="panel category-nav" aria-labelledby="categories-heading">
+      <h2 id="categories-heading">Категории</h2>
+      <ul class="category-list" id="categories"></ul>
+    </nav>
+    <form class="panel catalog-filters" id="search" aria-label="Поиск и фильтры">
+      <label class="query-field">Поиск<span class="search-input"><input id="query" type="search" placeholder="Модель, артикул или EAN"></span></label>
+      <div class="series-field" id="series-field" hidden>
+        <label for="series" id="series-label">Подкатегория</label>
+        <select id="series"><option value="">Все подкатегории</option></select>
+      </div>
+      <label class="budget-field">Цена до, ₽<input id="max-price" inputmode="decimal" placeholder="Например, 85 000" aria-describedby="search-status"></label>
+      <div class="sort-field">
+        <label for="sort">Сортировка</label>
+        <select id="sort">
+          <option value="title">По названию</option>
+          <option value="price_asc">Сначала дешевле</option>
+          <option value="price_desc">Сначала дороже</option>
+        </select>
+      </div>
+      <label class="check stock-field"><input id="available" type="checkbox"> Только в наличии</label>
+      <div class="button-group filter-actions">
+        <button type="reset" class="secondary">Сбросить</button>
+        <button type="submit">Найти</button>
+      </div>
+    </form>
+    <div class="catalog">
+      <section class="panel catalog-list" aria-labelledby="results-heading">
+        <div class="section-title list-heading"><h2 id="results-heading">Каталог</h2><span id="count" aria-live="polite"></span></div>
+        <ul id="results" class="results"></ul>
+        <p id="search-status" role="status"></p>
+        <button id="more" class="secondary" type="button" hidden>Показать ещё</button>
+      </section>
+      <div class="detail" id="detail">
+        <section class="panel product-panel" aria-labelledby="product-name">
+          <div class="section-title product-title">
+            <div class="product-name-block">
+              <span id="product-visual" class="item-visual item-visual-large" aria-hidden="true" hidden></span>
+              <div><h2 id="product-name" tabindex="-1">Выберите товар</h2><p id="product-category" class="caption"></p></div>
+            </div>
+            <div id="minimum-summary" class="minimum-summary" hidden>
+              <span class="caption">Лучшая цена</span>
+              <strong id="minimum" class="minimum"></strong>
+            </div>
+          </div>
+          <p id="product-status" role="status"></p>
+          <div id="offer-data" hidden>
+            <h3>Предложения магазинов</h3>
+            <div class="table-wrap">
+              <table class="offer-table" role="table" aria-label="Предложения магазинов">
+                <thead><tr><th scope="col">Магазин</th><th scope="col">Наличие</th><th scope="col">Цена</th><th scope="col">Ссылка</th></tr></thead>
+                <tbody id="offers" role="rowgroup"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+        <section class="panel history-panel" id="product-data" aria-labelledby="history-heading" hidden>
+          <div class="section-title history-heading">
+            <h2 id="history-heading">История цен</h2>
+            <div class="history-filters">
+              <div>
+                <label for="period">Период</label>
+                <select id="period">
+                  <option value="all">Весь период</option>
+                  <option value="7">7 дней</option>
+                  <option value="30">30 дней</option>
+                </select>
+              </div>
+              <div>
+                <label for="store">Магазин</label>
+                <select id="store"><option value="">Все магазины</option></select>
+              </div>
+            </div>
+          </div>
+          <p class="caption" id="history-caption" role="status"></p>
+          <canvas id="chart" role="img" aria-label="График цен по магазинам"></canvas>
+          <ul class="chart-legend" id="chart-legend" aria-label="Магазины на графике"></ul>
+          <details id="history-details">
+            <summary id="history-summary">Показать значения</summary>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th scope="col">Магазин</th><th scope="col">Дата и время (МСК)</th><th scope="col">Цена</th></tr></thead>
+                <tbody id="history"></tbody>
+              </table>
+            </div>
+          </details>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

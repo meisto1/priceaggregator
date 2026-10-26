@@ -4,10 +4,19 @@ import sqlite3
 from datetime import datetime, timedelta, timezone
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
 from urllib.parse import parse_qs
 
 from .catalog import ProductNotFound
 from .domain import ValidationError, price_to_cent, utc_timestamp
+
+
+_WEB = Path(__file__).with_name("web")
+_STATIC = {
+    "/": ("index.html", "text/html"),
+    "/assets/app.js": ("app.js", "text/javascript"),
+    "/assets/style.css": ("style.css", "text/css"),
+}
 
 
 def create_server(catalog, host="127.0.0.1", port=8000, *, clock=None, moderation_token=""):
@@ -19,6 +28,10 @@ def create_server(catalog, host="127.0.0.1", port=8000, *, clock=None, moderatio
 
     class CatalogHandler(BaseHTTPRequestHandler):
         def do_GET(self):
+            route, _, _ = self.path.partition("?")
+            if route in _STATIC:
+                file, content_type = _STATIC[route]
+                return self._send(HTTPStatus.OK, (_WEB / file).read_bytes(), content_type)
             self._json_response(self._route)
 
         def do_POST(self):
