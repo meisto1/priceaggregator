@@ -14,7 +14,9 @@ from .domain import ValidationError, price_to_cent, utc_timestamp
 _WEB = Path(__file__).with_name("web")
 _STATIC = {
     "/": ("index.html", "text/html"),
+    "/moderation": ("moderation.html", "text/html"),
     "/assets/app.js": ("app.js", "text/javascript"),
+    "/assets/moderation.js": ("moderation.js", "text/javascript"),
     "/assets/style.css": ("style.css", "text/css"),
 }
 

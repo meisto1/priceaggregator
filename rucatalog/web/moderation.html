@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Модерация — ruCATALOG</title>
+  <link rel="stylesheet" href="/assets/style.css">
+  <script src="/assets/moderation.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell navigation">
+      <a class="brand" href="/" aria-label="ruCATALOG, каталог"><span class="brand-icon" aria-hidden="true"></span>ru<span>CATALOG</span></a>
+      <nav aria-label="Разделы">
+        <a href="/">Каталог</a>
+        <a href="/moderation" aria-current="page">Модерация</a>
+      </nav>
+    </div>
+  </header>
+  <main class="shell moderation">
+    <section class="hero moderation-hero">
+      <div class="hero-copy">
+        <h1>Модерация предложений</h1>
+      </div>
+    </section>
+    <form id="review-login" class="panel filters">
+      <label>Токен<input id="token" type="password" autocomplete="off" required></label>
+      <label>Проверяющий<input id="actor" type="text" required></label>
+      <button type="submit">Открыть очередь</button>
+    </form>
+    <section class="panel" aria-labelledby="queue-heading">
+      <h2 id="queue-heading">Очередь</h2>
+      <p id="queue-status" role="status">Введите токен модерации.</p>
+      <div id="queue"></div>
+    </section>
+  </main>
+</body>
+</html>
