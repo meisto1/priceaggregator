@@ -1,0 +1,56 @@
+{
+  "source_id": "Позитроника",
+  "batch_id": "83ae336fcd35797b",
+  "observed_at": "2026-12-01T16:00:15+00:00",
+  "offers": [
+    {
+      "offer_id": "MTP03HN/A",
+      "title": "Apple iPhone 15 128 ГБ, чёрный",
+      "brand": "Apple",
+      "mpn": "MTP03HN/A",
+      "price": "71590.00",
+      "available": true,
+      "category": "Смартфоны",
+      "series": "iPhone 15",
+      "url": "https://positronica.ru/product/smartfon-apple-iphone-15-a3090-128gb-chernyy-mtp03hn-a-1982727/"
+    },
+    {
+      "offer_id": "MYEA3HN/A",
+      "title": "Apple iPhone 16 128 ГБ, розовый",
+      "brand": "Apple",
+      "mpn": "MYEA3HN/A",
+      "price": "82990.00",
+      "available": true,
+      "category": "Смартфоны",
+      "series": "iPhone 16",
+      "url": "https://positronica.ru/product/smartfon-apple-iphone-16-a3287-128gb-rozovyy-ne-aktivirovannyy-myea3hn-a-2063152/"
+    },
+    {
+      "offer_id": "MG6L4HN/A",
+      "title": "Apple iPhone 17 256 ГБ, голубой",
+      "brand": "Apple",
+      "mpn": "MG6L4HN/A",
+      "price": "99790.00",
+      "available": true,
+      "category": "Смартфоны",
+      "series": "iPhone 17",
+      "url": "https://positronica.ru/product/smartfon-apple-iphone-17-a3520-256gb-goluboy-mg6l4hn-a-2143344/"
+    },
+    {
+      "offer_id": "MG8H4ZA/A",
+      "title": "Apple iPhone 17 Pro 256 ГБ, оранжевый",
+      "brand": "Apple",
+      "mpn": "MG8H4ZA/A",
+      "price": "124490.00",
+      "available": true,
+      "category": "Смартфоны",
+      "series": "iPhone 17",
+      "url": "https://positronica.ru/product/smartfon-apple-iphone-17-pro-a3523-256gb-oranzhevyy-mg8h4za-a-2143060/"
+    }
+  ],
+  "provenance": {
+    "kind": "public_store_catalog_snapshot",
+    "catalog_url": "https://positronica.ru/catalog/smartfony/apple/?method=asc&sort=price",
+    "raw_sha256": "83ae336fcd35797b45d7eac58c012ad662e9f5378b60ea8b8221f8ad0f45bfbe"
+  }
+}
