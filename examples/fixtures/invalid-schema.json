@@ -1,0 +1,9 @@
+{
+  "source_id": "shop-a",
+  "batch_id": "a-002",
+  "observed_at": "2026-10-01T12:00:00Z",
+  "offers": [
+    {"offer_id": "a-100", "ean": "4006381333931", "title": "TestBrand X100", "price": "900.00", "available": true},
+    {"offer_id": "a-200", "ean": "4006381333931", "title": "TestBrand X100", "cost": "990.00", "available": true}
+  ]
+}
