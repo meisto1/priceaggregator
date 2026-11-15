@@ -1,0 +1,21 @@
+test_api_excludes_offers_older_than_36_hours (tests.test_freshness.FreshnessTests.test_api_excludes_offers_older_than_36_hours) ... 127.0.0.1 - - [01/Dec/2026 18:46:22] "GET /products/4006381333931?fresh=1 HTTP/1.1" 200 -
+FAIL
+
+======================================================================
+FAIL: test_api_excludes_offers_older_than_36_hours (tests.test_freshness.FreshnessTests.test_api_excludes_offers_older_than_36_hours)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests\test_freshness.py", line 38, in test_api_excludes_offers_older_than_36_hours
+    self.assertEqual(card["min_available_price"], "200.00")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '100.00' != '200.00'
+- 100.00
+? ^
++ 200.00
+? ^
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.057s
+
+FAILED (failures=1)

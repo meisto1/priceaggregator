@@ -1,0 +1,31 @@
+Синтаксис Python: 16 файлов
+Синтаксис JS: 2 файлов
+Фиды: 5 корректных, 1 отклонён (offers[1]: price: поле отсутствует, получено cost. Проверьте контракт фида)
+test_import_rolls_back_whole_batch_when_second_write_fails (tests.test_catalog.CatalogTests.test_import_rolls_back_whole_batch_when_second_write_fails) ... ok
+test_two_feeds_and_history_excludes_upper_boundary_tc19 (tests.test_catalog.CatalogTests.test_two_feeds_and_history_excludes_upper_boundary_tc19) ... 127.0.0.1 - - [01/Dec/2026 19:09:04] "GET /products?q=testbrand HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 19:09:04] "GET /products/4006381333931 HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 19:09:04] "GET /products/4006381333931/history?from=2026-10-01T10:00:00Z&to=2026-10-01T11:00:00Z HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 19:09:04] "GET /products/4006381333931/history?from=invalid HTTP/1.1" 422 -
+ok
+test_api_excludes_offers_older_than_36_hours (tests.test_freshness.FreshnessTests.test_api_excludes_offers_older_than_36_hours) ... 127.0.0.1 - - [01/Dec/2026 19:09:04] "GET /products/4006381333931?fresh=1 HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 19:09:04] "GET /products/4006381333931/history HTTP/1.1" 200 -
+ok
+test_config_example_loads_without_secrets (tests.test_quality.QualityTests.test_config_example_loads_without_secrets) ... ok
+test_conflicting_storage_on_same_article_requires_review (tests.test_quality.QualityTests.test_conflicting_storage_on_same_article_requires_review) ... ok
+test_ean_checks_length_and_check_digit (tests.test_quality.QualityTests.test_ean_checks_length_and_check_digit) ... ok
+test_invalid_schema_leaves_all_tables_unchanged (tests.test_quality.QualityTests.test_invalid_schema_leaves_all_tables_unchanged) ... ok
+test_matching_has_four_outcomes (tests.test_quality.QualityTests.test_matching_has_four_outcomes) ... ok
+test_moderation_requires_token_and_keeps_audit (tests.test_quality.QualityTests.test_moderation_requires_token_and_keeps_audit) ... 127.0.0.1 - - [01/Dec/2026 19:09:04] "GET /api/moderation HTTP/1.1" 401 -
+127.0.0.1 - - [01/Dec/2026 19:09:04] "GET /api/moderation HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 19:09:04] "POST /api/moderation/1 HTTP/1.1" 200 -
+ok
+test_pilot_keeps_distinct_iphone_configurations (tests.test_quality.QualityTests.test_pilot_keeps_distinct_iphone_configurations) ... ok
+test_price_follows_ruble_range_and_decimal_precision (tests.test_quality.QualityTests.test_price_follows_ruble_range_and_decimal_precision) ... ok
+test_schema_rejects_duplicate_ids_types_and_missing_fields (tests.test_quality.QualityTests.test_schema_rejects_duplicate_ids_types_and_missing_fields) ... ok
+test_yml_maps_rur_category_vendor_and_model (tests.test_quality.QualityTests.test_yml_maps_rur_category_vendor_and_model) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.382s
+
+OK
+{"tests": 13, "failures": 0, "errors": 0}

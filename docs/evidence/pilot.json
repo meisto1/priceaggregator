@@ -1,0 +1,52 @@
+{
+  "snapshot_utc": "2026-12-01T16:00:15+00:00",
+  "sources": [
+    "КНС",
+    "Позитроника"
+  ],
+  "categories": [
+    "iPhone 15",
+    "iPhone 16",
+    "iPhone 17"
+  ],
+  "products": 4,
+  "products_with_both_sellers": 4,
+  "imports_ok": 2,
+  "imports_total": 2,
+  "http_ok": 10,
+  "http_under_3s": 10,
+  "http_max_ms": 18.379,
+  "published": 8,
+  "queued": 0,
+  "unmatched": 0,
+  "comparisons": [
+    {
+      "title": "Apple iPhone 15 128 ГБ, чёрный",
+      "values": {
+        "Позитроника": "71590.00",
+        "КНС": "77376.00"
+      }
+    },
+    {
+      "title": "Apple iPhone 16 128 ГБ, розовый",
+      "values": {
+        "Позитроника": "82990.00",
+        "КНС": "84864.00"
+      }
+    },
+    {
+      "title": "Apple iPhone 17 256 ГБ, голубой",
+      "values": {
+        "Позитроника": "99790.00",
+        "КНС": "107578.00"
+      }
+    },
+    {
+      "title": "Apple iPhone 17 Pro 256 ГБ, оранжевый",
+      "values": {
+        "Позитроника": "124490.00",
+        "КНС": "127379.00"
+      }
+    }
+  ]
+}

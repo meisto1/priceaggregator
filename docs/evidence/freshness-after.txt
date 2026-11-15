@@ -1,0 +1,8 @@
+test_api_excludes_offers_older_than_36_hours (tests.test_freshness.FreshnessTests.test_api_excludes_offers_older_than_36_hours) ... 127.0.0.1 - - [01/Dec/2026 19:08:06] "GET /products/4006381333931?fresh=1 HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 19:08:06] "GET /products/4006381333931/history HTTP/1.1" 200 -
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.069s
+
+OK

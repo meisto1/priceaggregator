@@ -1,0 +1,5 @@
+{"time_utc": "2026-12-01T16:08:07.689+00:00", "event": "baseline", "counts": {"batches": 1, "products": 1, "offers": 1, "history": 1, "reviews": 0, "review_actions": 0}, "price": "1000.00"}
+{"time_utc": "2026-12-01T16:08:07.690+00:00", "event": "incident", "id": "INC-12-001", "detail": "offers[1]: price: поле отсутствует, получено cost. Проверьте контракт фида"}
+{"time_utc": "2026-12-01T16:08:07.691+00:00", "event": "integrity", "unchanged_tables": 6, "price": "1000.00"}
+{"time_utc": "2026-12-01T16:08:07.696+00:00", "event": "recovered", "scenario_ms": 4.78, "price": "900.00", "history": 2, "duplicates": 0}
+{"time_utc": "2026-12-01T16:08:07.697+00:00", "event": "backup_verified", "restored_price": "1000.00"}
