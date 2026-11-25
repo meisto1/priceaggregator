@@ -18,6 +18,10 @@ _STATIC = {
     "/assets/app.js": ("app.js", "text/javascript"),
     "/assets/moderation.js": ("moderation.js", "text/javascript"),
     "/assets/style.css": ("style.css", "text/css"),
+    "/assets/products/iphone-15-black.webp": ("products/iphone-15-black.webp", "image/webp"),
+    "/assets/products/iphone-16-pink.webp": ("products/iphone-16-pink.webp", "image/webp"),
+    "/assets/products/iphone-17-blue.webp": ("products/iphone-17-blue.webp", "image/webp"),
+    "/assets/products/iphone-17-pro-orange.webp": ("products/iphone-17-pro-orange.webp", "image/webp"),
 }
 
 
@@ -55,7 +59,9 @@ def create_server(catalog, host="127.0.0.1", port=8000, *, clock=None, moderatio
 
         def _send(self, status, body, content_type):
             self.send_response(status)
-            self.send_header("Content-Type", f"{content_type}; charset=utf-8")
+            if content_type.startswith("text/") or content_type == "application/json":
+                content_type = f"{content_type}; charset=utf-8"
+            self.send_header("Content-Type", content_type)
             self.send_header("Content-Length", str(len(body)))
             self.send_header("X-Content-Type-Options", "nosniff")
             self.send_header("Cache-Control", "no-store")

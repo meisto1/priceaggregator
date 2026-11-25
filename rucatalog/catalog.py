@@ -263,7 +263,8 @@ class Catalog:
                     WHERE available = 1 AND observed_at BETWEEN :since AND :until
                     GROUP BY ean
                 )
-                SELECT products.ean AS id, products.title, products.category, products.series, prices.amount
+                SELECT products.ean AS id, products.title, products.category, products.series,
+                       products.brand, products.mpn, prices.amount
                 FROM products LEFT JOIN prices ON prices.ean = products.ean
                 WHERE {_PRODUCT_FILTER}
                   AND (:available = 0 OR prices.amount IS NOT NULL)

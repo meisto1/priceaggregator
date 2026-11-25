@@ -7,10 +7,24 @@ const time = new Intl.DateTimeFormat("ru-RU", {
 });
 const shortDate = new Intl.DateTimeFormat("ru-RU", { day: "numeric", month: "short", timeZone: "Europe/Moscow" });
 const palette = ["#5140cb", "#097451", "#9d4708", "#953d8f", "#235de3"];
-const colors = [
-  [/ч[её]рн|black/i, "black"], [/розов|pink/i, "pink"],
-  [/голуб|blue/i, "blue"], [/оранж|orange/i, "orange"],
-];
+const shareAlike = { name: "CC BY-SA 4.0", url: "https://creativecommons.org/licenses/by-sa/4.0/" };
+const publicDomain = { name: "CC0 1.0", url: "https://creativecommons.org/publicdomain/zero/1.0/" };
+const applePhotos = new Map([
+  ["MTP03HN/A", {
+    asset: "iphone-15-black.webp", author: "ThePhotoGraphIc", source: "Back_of_iPhone_15.jpg", license: shareAlike,
+  }],
+  ["MYEA3HN/A", {
+    asset: "iphone-16-pink.webp", author: "メイド理世", source: "Back_view_of_iPhone_16_in_Pink.jpg", license: shareAlike,
+  }],
+  ["MG6L4HN/A", {
+    asset: "iphone-17-blue.webp", author: "Ahmad Ali Karim", source: "Mist_Blue_iPhone_17_(cropped).jpg",
+    license: publicDomain,
+  }],
+  ["MG8H4ZA/A", {
+    asset: "iphone-17-pro-orange.webp", author: "茅野ふたば",
+    source: "IPhone_17_Pro_backside_(Cosmic_Orange)_(Oct_1,_2025).jpg", license: shareAlike,
+  }],
+]);
 const defaultCategories = ["Смартфоны", "Компьютеры", "Аудио", "ТВ и видео", "Бытовая техника", "Аксессуары"];
 const pageSize = 25;
 let results = [];
@@ -43,9 +57,25 @@ function groupLabel(product) {
   return [product.category, product.series].filter(Boolean).join(" / ");
 }
 
-function itemVisual(element, product) {
-  element.dataset.kind = product.category === "Смартфоны" ? "phone" : "product";
-  element.dataset.color = colors.find(([pattern]) => pattern.test(product.title))?.[1] || "";
+function productPhoto(product) {
+  if (product.brand?.toLowerCase() === "apple") return applePhotos.get(product.mpn?.toUpperCase());
+}
+
+function itemVisual(element, photo) {
+  element.replaceChildren();
+  element.toggleAttribute("data-photo", Boolean(photo));
+  if (!photo) return;
+
+  const image = new Image();
+  image.alt = "";
+  image.decoding = "async";
+  image.addEventListener("error", () => {
+    if (image.parentElement !== element) return;
+    image.remove();
+    element.removeAttribute("data-photo");
+  }, { once: true });
+  element.append(image);
+  image.src = `/assets/products/${photo.asset}`;
 }
 
 function cell(row, text) {
@@ -67,7 +97,7 @@ function showMore() {
     const variant = storage || product.series || product.category;
     art.className = "item-visual";
     art.setAttribute("aria-hidden", "true");
-    itemVisual(art, product);
+    itemVisual(art, productPhoto(product));
     title.className = "result-model";
     title.textContent = model;
     description.append(title);
@@ -184,9 +214,19 @@ async function selectProduct(product, event) {
   const title = byId("product-name");
   title.textContent = product.title;
   byId("product-category").textContent = groupLabel(product);
+  const photo = productPhoto(product);
   const visual = byId("product-visual");
-  itemVisual(visual, product);
+  itemVisual(visual, photo);
   visual.hidden = false;
+  byId("photo-credit").hidden = !photo;
+  if (photo) {
+    const source = byId("photo-source");
+    source.href = `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(photo.source)}`;
+    source.textContent = photo.author;
+    const license = byId("photo-license");
+    license.href = photo.license.url;
+    license.textContent = photo.license.name;
+  }
   status("product-status", "Загружаем предложения…");
   byId("offer-data").hidden = true;
   byId("product-data").hidden = true;
