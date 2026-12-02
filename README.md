@@ -55,4 +55,4 @@ python3 -m scripts.incident
 | [Andrew6869](https://github.com/Andrew6869) | QA / DevOps-инженер |
 | [alexander-322](https://github.com/alexander-322) | Frontend / Fullstack-разработчик |
 
-Рабочие материалы оформлены в Git ретроспективно. В коммитах с пометкой `Timeline: reconstructed` даты октября и ноября 2026 года условно обозначают этапы работы команды. Фактическое время декабрьских снимков цен и прогонов сохранено в выгрузках и журналах.
+
